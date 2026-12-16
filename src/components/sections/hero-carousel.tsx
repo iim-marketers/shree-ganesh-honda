@@ -13,7 +13,6 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel"
-import { useSelectedSnap } from "@/hooks/use-selected-snap"
 import { HERO_BANNERS } from "@/lib/banners"
 import { cn } from "@/lib/utils"
 
@@ -30,7 +29,6 @@ export function HeroCarousel() {
     Autoplay({ delay: AUTOPLAY_DELAY_MS, stopOnInteraction: false }),
   )
   const [api, setApi] = useState<CarouselApi>()
-  const selected = useSelectedSnap(api)
 
   const navigate = (move: (api: NonNullable<CarouselApi>) => void) => {
     if (!api) return
@@ -77,19 +75,6 @@ export function HeroCarousel() {
       >
         <ChevronRightIcon className="size-5" strokeWidth={2.5} />
       </Button>
-
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-        {HERO_BANNERS.map((banner, index) => (
-          <button
-            key={banner.modelId}
-            type="button"
-            aria-label={`Slide ${index + 1}`}
-            aria-current={index === selected}
-            onClick={() => navigate((carousel) => carousel.scrollTo(index))}
-            className="h-1 w-7 rounded-full bg-white/50 transition-all aria-current:w-11 aria-current:bg-primary"
-          />
-        ))}
-      </div>
     </section>
   )
 }

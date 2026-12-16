@@ -1,51 +1,69 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
 
-import { fieldControlClass, FormField } from "@/components/enquiry/form-field"
-import { ModelSelect } from "@/components/enquiry/model-select"
-import { useShowroom } from "@/components/providers/showroom-provider"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { fieldControlClass, FormField } from "@/components/enquiry/form-field";
+import { ModelSelect } from "@/components/enquiry/model-select";
+import { useShowroom } from "@/components/providers/showroom-provider";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   buildEnquiryWhatsAppUrl,
   ENQUIRY_TYPES,
   validateEnquiry,
+  VEHICLE_TYPES,
   type EnquiryError,
   type EnquiryField,
   type EnquiryType,
-} from "@/lib/enquiry"
-import { cn } from "@/lib/utils"
+} from "@/lib/enquiry";
+import { getModel, type ModelCategory } from "@/lib/models";
+import { cn } from "@/lib/utils";
 
 const FIELD_IDS: Record<EnquiryField, string> = {
   name: "enquiry-name",
   phone: "enquiry-phone",
+  category: "enquiry-type",
   modelId: "enquiry-model",
-}
+};
 
 export function EnquiryForm({ className }: { className?: string }) {
-  const { enquiry, prefillEnquiry } = useShowroom()
-  const [name, setName] = useState("")
-  const [phone, setPhone] = useState("")
-  const [message, setMessage] = useState("")
-  const [error, setError] = useState<EnquiryError | null>(null)
+  const { enquiry, prefillEnquiry } = useShowroom();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [chosenCategory, setChosenCategory] = useState<ModelCategory | "">("");
+  const category = getModel(enquiry.modelId)?.category ?? chosenCategory;
+  const [error, setError] = useState<EnquiryError | null>(null);
 
-  const isInvalid = (field: EnquiryField) => error?.field === field || undefined
+  const isInvalid = (field: EnquiryField) =>
+    error?.field === field || undefined;
+
+  const handleCategoryChange = (next: ModelCategory) => {
+    setChosenCategory(next);
+    if (next !== category) prefillEnquiry({ modelId: "" });
+  };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const values = { ...enquiry, name, phone, message }
-    const validationError = validateEnquiry(values)
-    setError(validationError)
+    event.preventDefault();
+    const values = { ...enquiry, name, phone, category, message };
+    const validationError = validateEnquiry(values);
+    setError(validationError);
 
     if (validationError) {
-      document.getElementById(FIELD_IDS[validationError.field])?.focus()
-      return
+      document.getElementById(FIELD_IDS[validationError.field])?.focus();
+      return;
     }
-    window.open(buildEnquiryWhatsAppUrl(values), "_blank", "noopener")
-  }
+    window.open(buildEnquiryWhatsAppUrl(values), "_blank", "noopener");
+  };
 
   return (
     <form
@@ -56,7 +74,9 @@ export function EnquiryForm({ className }: { className?: string }) {
         className,
       )}
     >
-      <h3 className="mb-1 font-heading text-[28px] font-bold uppercase">Send an enquiry</h3>
+      <h3 className="mb-1 font-heading text-[28px] font-bold uppercase">
+        Send an enquiry
+      </h3>
       <p className="mb-4.5 text-sm text-muted-foreground">
         Your enquiry opens in WhatsApp, ready to send to our team.
       </p>
@@ -65,7 +85,9 @@ export function EnquiryForm({ className }: { className?: string }) {
         type="single"
         aria-label="Enquiry type"
         value={enquiry.type}
-        onValueChange={(type) => type && prefillEnquiry({ type: type as EnquiryType })}
+        onValueChange={(type) =>
+          type && prefillEnquiry({ type: type as EnquiryType })
+        }
         className="mb-4 flex-wrap"
       >
         {ENQUIRY_TYPES.map((option) => (
@@ -107,14 +129,38 @@ export function EnquiryForm({ className }: { className?: string }) {
         </FormField>
       </div>
 
-      <FormField id={FIELD_IDS.modelId} label="Model">
-        <ModelSelect
-          id={FIELD_IDS.modelId}
-          value={enquiry.modelId}
-          onValueChange={(modelId) => prefillEnquiry({ modelId })}
-          aria-invalid={isInvalid("modelId")}
-        />
-      </FormField>
+      <div className="grid gap-x-3.5 sm:grid-cols-2">
+        <FormField id={FIELD_IDS.category} label="Type">
+          <Select value={category} onValueChange={handleCategoryChange}>
+            <SelectTrigger
+              id={FIELD_IDS.category}
+              aria-invalid={isInvalid("category")}
+              className={cn(fieldControlClass, "h-11 w-full")}
+            >
+              <SelectValue placeholder="Select a type" />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              {VEHICLE_TYPES.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </FormField>
+        <FormField id={FIELD_IDS.modelId} label="Model">
+          <ModelSelect
+            id={FIELD_IDS.modelId}
+            category={category}
+            value={enquiry.modelId}
+            onValueChange={(modelId) => {
+              setChosenCategory(category);
+              prefillEnquiry({ modelId });
+            }}
+            aria-invalid={isInvalid("modelId")}
+          />
+        </FormField>
+      </div>
 
       <FormField id="enquiry-message" label="Message (optional)">
         <Textarea
@@ -126,13 +172,15 @@ export function EnquiryForm({ className }: { className?: string }) {
         />
       </FormField>
 
-      <p role="alert" className="min-h-4.5 text-[13px] text-destructive">
-        {error?.message}
-      </p>
+      {error?.message && (
+        <p role="alert" className="min-h-4.5 text-[13px] text-destructive">
+          {error?.message}
+        </p>
+      )}
 
       <Button type="submit" size="pill" className="mt-1 h-12 w-full text-base">
         Send on WhatsApp
       </Button>
     </form>
-  )
+  );
 }
