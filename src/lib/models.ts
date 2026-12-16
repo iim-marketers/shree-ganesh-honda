@@ -329,8 +329,41 @@ export const CATEGORY_LABELS: Record<ModelCategory, string> = {
   scooter: "Scooter",
 }
 
+export type CategoryPage = {
+  category: ModelCategory
+  href: `/${string}`
+  title: string
+  description: string
+  coverModelId: string
+}
+
+export const CATEGORY_PAGES: Record<ModelCategory, CategoryPage> = {
+  motorcycle: {
+    category: "motorcycle",
+    href: "/motorcycles",
+    title: "Motorcycles",
+    description:
+      "From everyday 100cc commuters to the NX200 adventure tourer, every Honda motorcycle here is available at our Domjur showroom.",
+    coverModelId: "hornet2",
+  },
+  scooter: {
+    category: "scooter",
+    href: "/scooters",
+    title: "Scooters",
+    description:
+      "Activa and Dio, in 110cc and 125cc. Every Honda scooter here is available at our Domjur showroom.",
+    coverModelId: "activa110",
+  },
+}
+
+export const FEATURED_MODEL_IDS = ["shine100dx", "cb125", "activa125", "dio125"]
+
 export function getModel(id: string): HondaModel | undefined {
   return MODELS.find((model) => model.id === id)
+}
+
+export function getFeaturedModels(): HondaModel[] {
+  return FEATURED_MODEL_IDS.flatMap((id) => getModel(id) ?? [])
 }
 
 export function getModelsByCategory(category: ModelCategory): HondaModel[] {

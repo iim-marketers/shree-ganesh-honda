@@ -35,7 +35,7 @@ export function MobileNav() {
         <NavLinks
           onNavigate={close}
           className="flex flex-col"
-          linkClassName="px-6 py-3.5 text-[15px] hover:bg-muted"
+          linkClassName="px-6 py-3.5 text-[15px] hover:bg-muted aria-[current=page]:text-primary"
         />
         <div className="mt-auto p-4">
           <Button asChild size="pill" className="w-full">

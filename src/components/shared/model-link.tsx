@@ -1,6 +1,7 @@
 "use client"
 
 import { useShowroom } from "@/components/providers/showroom-provider"
+import { CATEGORY_PAGES, getModel } from "@/lib/models"
 
 type ModelLinkProps = Omit<React.ComponentProps<"a">, "href"> & {
   modelId: string
@@ -8,10 +9,11 @@ type ModelLinkProps = Omit<React.ComponentProps<"a">, "href"> & {
 
 export function ModelLink({ modelId, onClick, ...props }: ModelLinkProps) {
   const { openModel } = useShowroom()
+  const model = getModel(modelId)
 
   return (
     <a
-      href="#range"
+      href={model ? CATEGORY_PAGES[model.category].href : "/"}
       onClick={(event) => {
         event.preventDefault()
         openModel(modelId)

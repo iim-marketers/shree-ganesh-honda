@@ -5,6 +5,7 @@ type SectionHeadingProps = {
   title: string
   description?: string
   inverted?: boolean
+  as?: "h1" | "h2"
   className?: string
 }
 
@@ -13,14 +14,15 @@ export function SectionHeading({
   title,
   description,
   inverted = false,
+  as: Heading = "h2",
   className,
 }: SectionHeadingProps) {
   return (
     <div className={className}>
       <p className="text-sm font-bold tracking-[0.12em] text-primary uppercase">{eyebrow}</p>
-      <h2 className="mt-1.5 mb-3 font-heading text-[clamp(32px,4vw,48px)] leading-[1.05] font-bold uppercase">
+      <Heading className="mt-1.5 mb-3 font-heading text-[clamp(32px,4vw,48px)] leading-[1.05] font-bold uppercase">
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p
           className={cn(

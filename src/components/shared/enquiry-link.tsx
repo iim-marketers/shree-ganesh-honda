@@ -1,10 +1,10 @@
 "use client"
 
 import { useShowroom } from "@/components/providers/showroom-provider"
-import { SectionLink } from "@/components/shared/section-link"
+import { SiteLink } from "@/components/shared/site-link"
 import type { EnquiryType } from "@/lib/enquiry"
 
-type EnquiryLinkProps = Omit<React.ComponentProps<"a">, "href"> & {
+type EnquiryLinkProps = Omit<React.ComponentProps<typeof SiteLink>, "href"> & {
   type: EnquiryType
   modelId?: string
 }
@@ -13,7 +13,7 @@ export function EnquiryLink({ type, modelId, onClick, ...props }: EnquiryLinkPro
   const { prefillEnquiry } = useShowroom()
 
   return (
-    <SectionLink
+    <SiteLink
       href="#enquire"
       onClick={(event) => {
         prefillEnquiry(modelId ? { type, modelId } : { type })

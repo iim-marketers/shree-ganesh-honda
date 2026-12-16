@@ -1,4 +1,4 @@
-import type { ModelCategory } from "@/lib/models"
+import { CATEGORY_PAGES } from "@/lib/models"
 
 export const SITE = {
   name: "Shree Ganesh Honda",
@@ -29,14 +29,14 @@ export const MAP_EMBED_URL =
 
 export type NavLink = {
   label: string
-  href: `#${string}`
-  filter?: ModelCategory
+  href: string
 }
 
+// "#enquire" stays on the current page; "/#id" goes to the home page.
 export const NAV_LINKS: NavLink[] = [
-  { label: "Motorcycles", href: "#range", filter: "motorcycle" },
-  { label: "Scooters", href: "#range", filter: "scooter" },
-  { label: "Services", href: "#services" },
-  { label: "Visit Us", href: "#visit" },
+  { label: "Motorcycles", href: CATEGORY_PAGES.motorcycle.href },
+  { label: "Scooters", href: CATEGORY_PAGES.scooter.href },
+  { label: "Services", href: "/#services" },
+  { label: "Visit Us", href: "/#visit" },
   { label: "Contact", href: "#enquire" },
 ]

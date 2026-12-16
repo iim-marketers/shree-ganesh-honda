@@ -1,13 +1,13 @@
 import Image from "next/image"
 
 import hondaLogo from "@/assets/honda-logo.png"
-import { SectionLink } from "@/components/shared/section-link"
+import { SiteLink } from "@/components/shared/site-link"
 import { SITE } from "@/lib/site"
 
 export function Brand() {
   return (
-    <SectionLink
-      href="#top"
+    <SiteLink
+      href="/"
       aria-label={`${SITE.name} home`}
       className="flex items-center gap-2.5 sm:gap-3.5"
     >
@@ -18,6 +18,6 @@ export function Brand() {
         </b>
         <small className="hidden text-xs text-muted-foreground xl:block">{SITE.tagline}</small>
       </span>
-    </SectionLink>
+    </SiteLink>
   )
 }
