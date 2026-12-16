@@ -20,8 +20,8 @@ export function SiteHeader() {
         scrolled && "shadow-[0_4px_18px_rgba(0,0,0,0.08)]",
       )}
     >
-      <Container className="flex h-19 items-center justify-between gap-6">
-        <Brand />
+      <Container className="flex h-19 items-center justify-between gap-3 sm:gap-6">
+        <Brand preload />
         <NavLinks
           className="hidden items-center gap-1 lg:flex"
           linkClassName={cn(
