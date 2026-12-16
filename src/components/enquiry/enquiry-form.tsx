@@ -1,0 +1,138 @@
+"use client"
+
+import { useState } from "react"
+
+import { fieldControlClass, FormField } from "@/components/enquiry/form-field"
+import { ModelSelect } from "@/components/enquiry/model-select"
+import { useShowroom } from "@/components/providers/showroom-provider"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import {
+  buildEnquiryWhatsAppUrl,
+  ENQUIRY_TYPES,
+  validateEnquiry,
+  type EnquiryError,
+  type EnquiryField,
+  type EnquiryType,
+} from "@/lib/enquiry"
+import { cn } from "@/lib/utils"
+
+const FIELD_IDS: Record<EnquiryField, string> = {
+  name: "enquiry-name",
+  phone: "enquiry-phone",
+  modelId: "enquiry-model",
+}
+
+export function EnquiryForm({ className }: { className?: string }) {
+  const { enquiry, prefillEnquiry } = useShowroom()
+  const [name, setName] = useState("")
+  const [phone, setPhone] = useState("")
+  const [message, setMessage] = useState("")
+  const [error, setError] = useState<EnquiryError | null>(null)
+
+  const isInvalid = (field: EnquiryField) => error?.field === field || undefined
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const values = { ...enquiry, name, phone, message }
+    const validationError = validateEnquiry(values)
+    setError(validationError)
+
+    if (validationError) {
+      document.getElementById(FIELD_IDS[validationError.field])?.focus()
+      return
+    }
+    window.open(buildEnquiryWhatsAppUrl(values), "_blank", "noopener")
+  }
+
+  return (
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className={cn(
+        "rounded-lg bg-background p-5.5 text-foreground shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:p-7.5",
+        className,
+      )}
+    >
+      <h3 className="mb-1 font-heading text-[28px] font-bold uppercase">Send an enquiry</h3>
+      <p className="mb-4.5 text-sm text-muted-foreground">
+        Your enquiry opens in WhatsApp, ready to send to our team.
+      </p>
+
+      <ToggleGroup
+        type="single"
+        aria-label="Enquiry type"
+        value={enquiry.type}
+        onValueChange={(type) => type && prefillEnquiry({ type: type as EnquiryType })}
+        className="mb-4 flex-wrap"
+      >
+        {ENQUIRY_TYPES.map((option) => (
+          <ToggleGroupItem
+            key={option.value}
+            value={option.value}
+            className="h-auto rounded-full border-[1.5px] border-border px-4 py-2 font-semibold data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+          >
+            {option.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+
+      <div className="grid gap-x-3.5 sm:grid-cols-2">
+        <FormField id={FIELD_IDS.name} label="Full name">
+          <Input
+            id={FIELD_IDS.name}
+            autoComplete="name"
+            placeholder="Your name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            aria-invalid={isInvalid("name")}
+            className={cn(fieldControlClass, "h-11")}
+          />
+        </FormField>
+        <FormField id={FIELD_IDS.phone} label="Mobile number">
+          <Input
+            id={FIELD_IDS.phone}
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            placeholder="10-digit mobile"
+            maxLength={16}
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            aria-invalid={isInvalid("phone")}
+            className={cn(fieldControlClass, "h-11")}
+          />
+        </FormField>
+      </div>
+
+      <FormField id={FIELD_IDS.modelId} label="Model">
+        <ModelSelect
+          id={FIELD_IDS.modelId}
+          value={enquiry.modelId}
+          onValueChange={(modelId) => prefillEnquiry({ modelId })}
+          aria-invalid={isInvalid("modelId")}
+        />
+      </FormField>
+
+      <FormField id="enquiry-message" label="Message (optional)">
+        <Textarea
+          id="enquiry-message"
+          placeholder="Preferred colour, date for test ride, exchange of old vehicle…"
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          className={cn(fieldControlClass, "min-h-17.5 py-2.5")}
+        />
+      </FormField>
+
+      <p role="alert" className="min-h-4.5 text-[13px] text-destructive">
+        {error?.message}
+      </p>
+
+      <Button type="submit" size="pill" className="mt-1 h-12 w-full text-base">
+        Send on WhatsApp
+      </Button>
+    </form>
+  )
+}
