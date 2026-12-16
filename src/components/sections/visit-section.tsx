@@ -1,11 +1,15 @@
-import { Container } from "@/components/shared/container"
-import { Reveal } from "@/components/shared/reveal"
-import { SectionHeading } from "@/components/shared/section-heading"
-import { Button } from "@/components/ui/button"
-import { ADDRESS, DIRECTIONS_URL, MAP_EMBED_URL, PHONES } from "@/lib/site"
+import { Container } from "@/components/shared/container";
+import { Reveal } from "@/components/shared/reveal";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { Button } from "@/components/ui/button";
+import { ADDRESS, DIRECTIONS_URL, MAP_EMBED_URL, PHONES } from "@/lib/site";
 
 function InfoHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-1 font-heading text-2xl font-bold uppercase">{children}</h3>
+  return (
+    <h3 className="mb-1 font-heading text-2xl font-bold uppercase">
+      {children}
+    </h3>
+  );
 }
 
 export function VisitSection() {
@@ -13,18 +17,23 @@ export function VisitSection() {
     <section id="visit" className="scroll-mt-20 py-13 sm:py-18">
       <Container>
         <Reveal className="mb-7">
-          <SectionHeading eyebrow="Visit the showroom" title="Shree Ganesh Honda, Domjur" />
+          <SectionHeading
+            eyebrow="Visit the showroom"
+            title="Shree Ganesh Honda, Domjur"
+          />
         </Reveal>
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <Reveal className="rounded-lg border p-7.5">
+          <Reveal className="rounded-lg border p-6">
             <InfoHeading>Address</InfoHeading>
             <address className="mb-4.5 text-foreground/80 not-italic">
               {ADDRESS.street},
               <br />
               {ADDRESS.locality}
               <br />
-              <span className="text-muted-foreground">({ADDRESS.landmark})</span>
+              <span className="text-muted-foreground">
+                ({ADDRESS.landmark})
+              </span>
             </address>
 
             <InfoHeading>Phone</InfoHeading>
@@ -58,5 +67,5 @@ export function VisitSection() {
         </div>
       </Container>
     </section>
-  )
+  );
 }
