@@ -3,16 +3,17 @@
 import { usePathname } from "next/navigation"
 
 import { resolveHref, SiteLink } from "@/components/shared/site-link"
-import { NAV_LINKS } from "@/lib/site"
+import { NAV_LINKS, type NavLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 type NavLinksProps = {
   className?: string
   linkClassName?: string
   onNavigate?: () => void
+  renderItem?: (item: NavLink) => React.ReactNode
 }
 
-export function NavLinks({ className, linkClassName, onNavigate }: NavLinksProps) {
+export function NavLinks({ className, linkClassName, onNavigate, renderItem }: NavLinksProps) {
   const pathname = usePathname()
 
   return (
@@ -32,7 +33,7 @@ export function NavLinks({ className, linkClassName, onNavigate }: NavLinksProps
               linkClassName,
             )}
           >
-            {item.label}
+            {renderItem ? renderItem(item) : item.label}
           </SiteLink>
         )
       })}
