@@ -5,6 +5,7 @@ import { CurrentYear } from "@/components/layout/current-year"
 import { Container } from "@/components/shared/container"
 import { EnquiryLink } from "@/components/shared/enquiry-link"
 import { ModelLink } from "@/components/shared/model-link"
+import { SectionLink } from "@/components/shared/section-link"
 import { getModelsByCategory, type ModelCategory } from "@/lib/models"
 import { ADDRESS, SITE } from "@/lib/site"
 
@@ -71,9 +72,9 @@ export function SiteFooter() {
               </EnquiryLink>
             </li>
             <li>
-              <a href="#visit" className={linkClass}>
+              <SectionLink href="#visit" className={linkClass}>
                 Directions
-              </a>
+              </SectionLink>
             </li>
             <li>
               <a href={SITE.hondaUrl} target="_blank" rel="noopener" className={linkClass}>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useShowroom } from "@/components/providers/showroom-provider"
+import { SectionLink } from "@/components/shared/section-link"
 import { NAV_LINKS } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -16,7 +17,7 @@ export function NavLinks({ className, linkClassName, onNavigate }: NavLinksProps
   return (
     <nav aria-label="Main" className={className}>
       {NAV_LINKS.map((item) => (
-        <a
+        <SectionLink
           key={item.label}
           href={item.href}
           onClick={() => {
@@ -29,7 +30,7 @@ export function NavLinks({ className, linkClassName, onNavigate }: NavLinksProps
           )}
         >
           {item.label}
-        </a>
+        </SectionLink>
       ))}
     </nav>
   )

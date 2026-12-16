@@ -14,6 +14,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-site-header
       className={cn(
         "sticky top-0 z-40 border-b bg-background transition-shadow",
         scrolled && "shadow-[0_4px_18px_rgba(0,0,0,0.08)]",
