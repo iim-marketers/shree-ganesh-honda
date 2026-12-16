@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 
-import { fieldControlClass, FormField } from "@/components/enquiry/form-field";
+import {
+  fieldControlClass,
+  fieldErrorId,
+  FormField,
+} from "@/components/enquiry/form-field";
 import { ModelSelect } from "@/components/enquiry/model-select";
 import { useShowroom } from "@/components/providers/showroom-provider";
 import { Button } from "@/components/ui/button";
@@ -19,6 +23,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   buildEnquiryWhatsAppUrl,
   ENQUIRY_TYPES,
+  getFieldError,
   validateEnquiry,
   VEHICLE_TYPES,
   type EnquiryError,
@@ -43,9 +48,28 @@ export function EnquiryForm({ className }: { className?: string }) {
   const [chosenCategory, setChosenCategory] = useState<ModelCategory | "">("");
   const category = getModel(enquiry.modelId)?.category ?? chosenCategory;
   const [error, setError] = useState<EnquiryError | null>(null);
+  const values = { ...enquiry, name, phone, category, message };
 
-  const isInvalid = (field: EnquiryField) =>
-    error?.field === field || undefined;
+  // Clear the error as soon as the field it points at becomes valid, whether
+  // the user fixed it here or it was prefilled from elsewhere on the page.
+  if (error && !getFieldError(error.field, values)) {
+    setError(null);
+  }
+
+  // Re-check on every render so the message tracks what the user is typing
+  // (e.g. "too short" becomes "must start with 6–9") until it clears.
+  const errorFor = (field: EnquiryField) =>
+    error?.field === field
+      ? (getFieldError(field, values) ?? undefined)
+      : undefined;
+
+  const invalidProps = (field: EnquiryField) =>
+    error?.field === field
+      ? {
+          "aria-invalid": true,
+          "aria-describedby": fieldErrorId(FIELD_IDS[field]),
+        }
+      : {};
 
   const handleCategoryChange = (next: ModelCategory) => {
     setChosenCategory(next);
@@ -54,7 +78,6 @@ export function EnquiryForm({ className }: { className?: string }) {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const values = { ...enquiry, name, phone, category, message };
     const validationError = validateEnquiry(values);
     setError(validationError);
 
@@ -102,18 +125,26 @@ export function EnquiryForm({ className }: { className?: string }) {
       </ToggleGroup>
 
       <div className="grid gap-x-3.5 sm:grid-cols-2">
-        <FormField id={FIELD_IDS.name} label="Full name">
+        <FormField
+          id={FIELD_IDS.name}
+          label="Full name"
+          error={errorFor("name")}
+        >
           <Input
             id={FIELD_IDS.name}
             autoComplete="name"
             placeholder="Your name"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            aria-invalid={isInvalid("name")}
+            {...invalidProps("name")}
             className={cn(fieldControlClass, "h-11")}
           />
         </FormField>
-        <FormField id={FIELD_IDS.phone} label="Mobile number">
+        <FormField
+          id={FIELD_IDS.phone}
+          label="Mobile number"
+          error={errorFor("phone")}
+        >
           <Input
             id={FIELD_IDS.phone}
             type="tel"
@@ -123,18 +154,22 @@ export function EnquiryForm({ className }: { className?: string }) {
             maxLength={16}
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
-            aria-invalid={isInvalid("phone")}
+            {...invalidProps("phone")}
             className={cn(fieldControlClass, "h-11")}
           />
         </FormField>
       </div>
 
       <div className="grid gap-x-3.5 sm:grid-cols-2">
-        <FormField id={FIELD_IDS.category} label="Type">
+        <FormField
+          id={FIELD_IDS.category}
+          label="Type"
+          error={errorFor("category")}
+        >
           <Select value={category} onValueChange={handleCategoryChange}>
             <SelectTrigger
               id={FIELD_IDS.category}
-              aria-invalid={isInvalid("category")}
+              {...invalidProps("category")}
               className={cn(fieldControlClass, "h-11 w-full")}
             >
               <SelectValue placeholder="Select a type" />
@@ -148,7 +183,11 @@ export function EnquiryForm({ className }: { className?: string }) {
             </SelectContent>
           </Select>
         </FormField>
-        <FormField id={FIELD_IDS.modelId} label="Model">
+        <FormField
+          id={FIELD_IDS.modelId}
+          label="Model"
+          error={errorFor("modelId")}
+        >
           <ModelSelect
             id={FIELD_IDS.modelId}
             category={category}
@@ -157,7 +196,7 @@ export function EnquiryForm({ className }: { className?: string }) {
               setChosenCategory(category);
               prefillEnquiry({ modelId });
             }}
-            aria-invalid={isInvalid("modelId")}
+            {...invalidProps("modelId")}
           />
         </FormField>
       </div>
@@ -171,12 +210,6 @@ export function EnquiryForm({ className }: { className?: string }) {
           className={cn(fieldControlClass, "min-h-17.5 py-2.5")}
         />
       </FormField>
-
-      {error?.message && (
-        <p role="alert" className="min-h-4.5 text-[13px] text-destructive">
-          {error?.message}
-        </p>
-      )}
 
       <Button type="submit" size="pill" className="mt-1 h-12 w-full text-base">
         Send on WhatsApp
