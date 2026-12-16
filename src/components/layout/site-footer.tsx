@@ -39,8 +39,8 @@ function ModelList({ title, category }: { title: string; category: ModelCategory
 export function SiteFooter() {
   return (
     <footer className="bg-neutral-950 text-sm text-neutral-400">
-      <Container className="grid gap-10 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 pb-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Image src={hondaLogoWhite} alt="Honda" className="mb-4.5 h-6.5 w-auto" />
           <p className="mb-1.5 font-semibold text-white">{SITE.name}</p>
           <p>
