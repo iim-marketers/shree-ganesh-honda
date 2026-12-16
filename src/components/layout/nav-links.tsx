@@ -1,7 +1,8 @@
 "use client"
 
-import { useShowroom } from "@/components/providers/showroom-provider"
-import { SectionLink } from "@/components/shared/section-link"
+import { usePathname } from "next/navigation"
+
+import { resolveHref, SiteLink } from "@/components/shared/site-link"
 import { NAV_LINKS } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -12,26 +13,29 @@ type NavLinksProps = {
 }
 
 export function NavLinks({ className, linkClassName, onNavigate }: NavLinksProps) {
-  const { setFilter } = useShowroom()
+  const pathname = usePathname()
 
   return (
     <nav aria-label="Main" className={className}>
-      {NAV_LINKS.map((item) => (
-        <SectionLink
-          key={item.label}
-          href={item.href}
-          onClick={() => {
-            if (item.filter) setFilter(item.filter)
-            onNavigate?.()
-          }}
-          className={cn(
-            "font-semibold tracking-[0.03em] whitespace-nowrap uppercase",
-            linkClassName,
-          )}
-        >
-          {item.label}
-        </SectionLink>
-      ))}
+      {NAV_LINKS.map((item) => {
+        const { path, hash } = resolveHref(item.href, pathname)
+        const current = !hash && path === pathname
+
+        return (
+          <SiteLink
+            key={item.label}
+            href={item.href}
+            onClick={onNavigate}
+            aria-current={current ? "page" : undefined}
+            className={cn(
+              "font-semibold tracking-[0.03em] whitespace-nowrap uppercase",
+              linkClassName,
+            )}
+          >
+            {item.label}
+          </SiteLink>
+        )
+      })}
     </nav>
   )
 }

@@ -1,5 +1,8 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+
 const GAP_BELOW_HEADER = 32
 
 function scrollToSection(target: HTMLElement) {
@@ -16,13 +19,20 @@ function scrollToSection(target: HTMLElement) {
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" })
 }
 
-type SectionLinkProps = React.ComponentProps<"a"> & {
-  href: `#${string}`
+export function resolveHref(href: string, pathname: string) {
+  const [path, hash = ""] = href.split("#")
+  return { path: path || pathname, hash }
 }
 
-export function SectionLink({ href, onClick, ...props }: SectionLinkProps) {
+type SiteLinkProps = Omit<React.ComponentProps<typeof Link>, "href"> & {
+  href: string
+}
+
+export function SiteLink({ href, onClick, ...props }: SiteLinkProps) {
+  const pathname = usePathname()
+
   return (
-    <a
+    <Link
       href={href}
       onClick={(event) => {
         onClick?.(event)
@@ -37,16 +47,20 @@ export function SectionLink({ href, onClick, ...props }: SectionLinkProps) {
           return
         }
 
-        const id = href.slice(1)
-        const target = document.getElementById(id)
+        const { path, hash } = resolveHref(href, pathname)
+        if (path !== pathname) return
+
+        if (!hash) {
+          event.preventDefault()
+          window.scrollTo({ top: 0, behavior: "smooth" })
+          return
+        }
+
+        const target = document.getElementById(hash)
         if (!target) return
 
         event.preventDefault()
-        if (id === "top") {
-          window.scrollTo({ top: 0, behavior: "smooth" })
-        } else {
-          scrollToSection(target)
-        }
+        scrollToSection(target)
       }}
       {...props}
     />

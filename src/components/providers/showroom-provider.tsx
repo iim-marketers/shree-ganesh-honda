@@ -3,10 +3,6 @@
 import { createContext, use, useCallback, useMemo, useState } from "react"
 
 import type { EnquiryType } from "@/lib/enquiry"
-import type { ModelCategory } from "@/lib/models"
-
-export type RangeFilter = ModelCategory | "all"
-
 type ModelDialogState = {
   modelId: string | null
   colourIndex: number
@@ -19,8 +15,6 @@ type EnquiryPrefill = {
 }
 
 type ShowroomContextValue = {
-  filter: RangeFilter
-  setFilter: (filter: RangeFilter) => void
   modelDialog: ModelDialogState
   openModel: (modelId: string, colourIndex?: number) => void
   closeModel: () => void
@@ -31,7 +25,6 @@ type ShowroomContextValue = {
 const ShowroomContext = createContext<ShowroomContextValue | null>(null)
 
 export function ShowroomProvider({ children }: { children: React.ReactNode }) {
-  const [filter, setFilter] = useState<RangeFilter>("all")
   const [modelDialog, setModelDialog] = useState<ModelDialogState>({
     modelId: null,
     colourIndex: 0,
@@ -53,8 +46,8 @@ export function ShowroomProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ filter, setFilter, modelDialog, openModel, closeModel, enquiry, prefillEnquiry }),
-    [filter, modelDialog, openModel, closeModel, enquiry, prefillEnquiry],
+    () => ({ modelDialog, openModel, closeModel, enquiry, prefillEnquiry }),
+    [modelDialog, openModel, closeModel, enquiry, prefillEnquiry],
   )
 
   return <ShowroomContext value={value}>{children}</ShowroomContext>
