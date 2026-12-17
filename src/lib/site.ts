@@ -21,13 +21,10 @@ export const ADDRESS = {
   landmark: "Beside Shree Ganesh Electronics",
 } as const
 
-// Exact showroom pin, taken from the dealership's Google Maps listing.
 export const MAP_COORDS = { lat: 29.9548207, lng: 74.9734247 } as const
 
 export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_COORDS.lat},${MAP_COORDS.lng}`
 
-// Google's "Embed a map" format. The 1s… segment is the listing's place ID,
-// so the info card shows the dealership itself rather than a bare pin.
 const MAP_PLACE_ID = "0x39112b4af329dbb9:0xcaa1ed63f4951ec1"
 const MAP_PLACE_NAME =
   "Shri Ganesh Honda - Motorcycles & Scooters Authorized Dealership in Raman Mandi"
