@@ -44,7 +44,6 @@ export type NavLink = {
   href: string
 }
 
-// "#enquire" stays on the current page; "/#id" goes to the home page.
 export const NAV_LINKS: NavLink[] = [
   { label: "Motorcycles", href: CATEGORY_PAGES.motorcycle.href },
   { label: "Scooters", href: CATEGORY_PAGES.scooter.href },

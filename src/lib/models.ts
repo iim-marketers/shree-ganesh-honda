@@ -120,6 +120,9 @@ export const MODELS: HondaModel[] = [
     path: "/motorcycle/CB125-Hornet",
     colours: [
       colour("Pearl Siren Blue with Lemon Ice Yellow", "#E1E520", "new_asset_compressed/Redwings/CB125-Hornet/360/1/1.png"),
+      colour("Pearl Siren Blue with Sports Red", "#a11a16", "new_asset_compressed/Redwings/CB125-Hornet/360/PEARL-SIREN-BLUE--SPORTS-RED-copy.png"),
+      colour("Pearl Igneous Black", "#000000", "new_asset_compressed/Redwings/CB125-Hornet/360/PEARL-IGNEOUS-BLACK-copy.png"),
+      colour("Pearl Siren Blue with Athletic Blue Metallic", "#0063ad", "new_asset_compressed/Redwings/CB125-Hornet/360/PEARL-SIREN-BLUEATHLETIC-BLUE-METALLIC-copy.png"),
     ],
     spec: {
       displacement: "123.94 cc",

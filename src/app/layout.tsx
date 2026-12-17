@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     "Shree Ganesh Honda – the only authorised Honda two-wheeler dealer in Domjur, Howrah. Explore Shine, SP, Hornet, Unicorn, NX200, Activa and Dio. Book a test ride today.",
 }
 
-// The shell lives here so the enquiry prefill and model dialog survive page changes.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>

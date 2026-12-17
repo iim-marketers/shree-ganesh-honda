@@ -50,14 +50,10 @@ export function EnquiryForm({ className }: { className?: string }) {
   const [error, setError] = useState<EnquiryError | null>(null);
   const values = { ...enquiry, name, phone, category, message };
 
-  // Clear the error as soon as the field it points at becomes valid, whether
-  // the user fixed it here or it was prefilled from elsewhere on the page.
   if (error && !getFieldError(error.field, values)) {
     setError(null);
   }
 
-  // Re-check on every render so the message tracks what the user is typing
-  // (e.g. "too short" becomes "must start with 6–9") until it clears.
   const errorFor = (field: EnquiryField) =>
     error?.field === field
       ? (getFieldError(field, values) ?? undefined)
