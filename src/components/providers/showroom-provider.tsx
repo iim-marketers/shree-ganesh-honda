@@ -36,7 +36,6 @@ export function ShowroomProvider({ children }: { children: React.ReactNode }) {
     setModelDialog({ modelId, colourIndex, open: true })
   }, [])
 
-  // Keep modelId so the dialog still has content during its exit animation.
   const closeModel = useCallback(() => {
     setModelDialog((current) => ({ ...current, open: false }))
   }, [])

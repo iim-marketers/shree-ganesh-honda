@@ -18,7 +18,6 @@ import { cn } from "@/lib/utils"
 
 const AUTOPLAY_DELAY_MS = 6000
 
-// 113px = top bar + header, including its border.
 const SLIDE_HEIGHT = "h-[min(50vw,calc(100svh-113px))]"
 
 const arrowClass =

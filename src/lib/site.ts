@@ -21,13 +21,12 @@ export const ADDRESS = {
   landmark: "Beside Shree Ganesh Electronics",
 } as const
 
-export const MAP_COORDS = { lat: 29.9548207, lng: 74.9734247 } as const
+export const MAP_COORDS = { lat: 22.6281249, lng: 88.2304518 } as const
 
 export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_COORDS.lat},${MAP_COORDS.lng}`
 
-const MAP_PLACE_ID = "0x39112b4af329dbb9:0xcaa1ed63f4951ec1"
-const MAP_PLACE_NAME =
-  "Shri Ganesh Honda - Motorcycles & Scooters Authorized Dealership in Raman Mandi"
+const MAP_PLACE_ID = "0x39f881ebe1af6479:0x794579938984a184"
+const MAP_PLACE_NAME = "Shree Ganesh Honda"
 
 export const MAP_EMBED_URL =
   "https://www.google.com/maps/embed?pb=" +

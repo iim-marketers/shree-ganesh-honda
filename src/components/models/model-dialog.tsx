@@ -108,7 +108,6 @@ export function ModelDialog() {
     closeModel();
   };
 
-  // Radix's focus return would scroll back to the trigger; go to the form instead.
   const handleCloseAutoFocus = (event: Event) => {
     if (!scrollToEnquiryOnClose.current) return;
     scrollToEnquiryOnClose.current = false;
