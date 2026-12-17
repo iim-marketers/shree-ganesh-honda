@@ -21,11 +21,23 @@ export const ADDRESS = {
   landmark: "Beside Shree Ganesh Electronics",
 } as const
 
-export const DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Shree+Ganesh+Honda+Domjur+Howrah+711405"
+export const MAP_COORDS = { lat: 29.9548207, lng: 74.9734247 } as const
+
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_COORDS.lat},${MAP_COORDS.lng}`
+
+const MAP_PLACE_ID = "0x39112b4af329dbb9:0xcaa1ed63f4951ec1"
+const MAP_PLACE_NAME =
+  "Shri Ganesh Honda - Motorcycles & Scooters Authorized Dealership in Raman Mandi"
 
 export const MAP_EMBED_URL =
-  "https://maps.google.com/maps?q=Domjur%20BDO%20Office%2C%20Howrah%20Amta%20Road%2C%20Domjur%2C%20Howrah%20711405&z=15&output=embed"
+  "https://www.google.com/maps/embed?pb=" +
+  [
+    "!1m18!1m12!1m3!1d1000",
+    `!2d${MAP_COORDS.lng}!3d${MAP_COORDS.lat}`,
+    "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    `!3m3!1m2!1s${encodeURIComponent(MAP_PLACE_ID)}!2s${encodeURIComponent(MAP_PLACE_NAME)}`,
+    "!5e0!3m2!1sen!2sin!4v1734400000000!5m2!1sen!2sin",
+  ].join("")
 
 export type NavLink = {
   label: string
