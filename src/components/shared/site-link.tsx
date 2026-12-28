@@ -1,11 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
+import { useEffect } from "react"
 
 const GAP_BELOW_HEADER = 32
 
-function scrollToSection(target: HTMLElement) {
+let pendingSection: { path: string; hash: string } | null = null
+
+function scrollToSection(target: HTMLElement, behavior: ScrollBehavior = "smooth") {
   const header = document.querySelector<HTMLElement>("[data-site-header]")
   const headerHeight = header?.offsetHeight ?? 0
   const paddingTop = parseFloat(getComputedStyle(target).paddingTop) || 0
@@ -16,7 +19,23 @@ function scrollToSection(target: HTMLElement) {
     headerHeight -
     GAP_BELOW_HEADER
 
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" })
+  window.scrollTo({ top: Math.max(0, top), behavior })
+}
+
+export function PendingSectionScroll() {
+  const pathname = usePathname()
+
+  useEffect(() => {
+    if (!pendingSection) return
+    const { path, hash } = pendingSection
+    pendingSection = null
+    if (path !== pathname) return
+
+    const target = document.getElementById(hash)
+    if (target) scrollToSection(target, "instant")
+  }, [pathname])
+
+  return null
 }
 
 export function resolveHref(href: string, pathname: string) {
@@ -30,6 +49,7 @@ type SiteLinkProps = Omit<React.ComponentProps<typeof Link>, "href"> & {
 
 export function SiteLink({ href, onClick, ...props }: SiteLinkProps) {
   const pathname = usePathname()
+  const router = useRouter()
 
   return (
     <Link
@@ -48,7 +68,14 @@ export function SiteLink({ href, onClick, ...props }: SiteLinkProps) {
         }
 
         const { path, hash } = resolveHref(href, pathname)
-        if (path !== pathname) return
+        if (path !== pathname) {
+          pendingSection = hash ? { path, hash } : null
+          if (hash) {
+            event.preventDefault()
+            router.push(path)
+          }
+          return
+        }
 
         if (!hash) {
           event.preventDefault()
