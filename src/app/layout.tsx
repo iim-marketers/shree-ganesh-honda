@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/layout/site-header"
 import { TopBar } from "@/components/layout/top-bar"
 import { ModelDialog } from "@/components/models/model-dialog"
 import { ShowroomProvider } from "@/components/providers/showroom-provider"
+import { PendingSectionScroll } from "@/components/shared/site-link"
 import "./globals.css"
 
 const barlow = Barlow({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
           <FloatingActions />
           <ModelDialog />
+          <PendingSectionScroll />
         </ShowroomProvider>
       </body>
     </html>
